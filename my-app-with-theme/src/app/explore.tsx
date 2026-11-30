@@ -11,13 +11,22 @@ const Explore = () => {
     >
       <Text className="text-[2rem]">The is the Explore Page.</Text>
 
-      <Link href="/contact" asChild>
-        <Pressable className="px-3 py-2 mt-5  rounded-md bg-[#6f4e37] items-center justify-center">
-          <Text className="text-white text-[1.5rem] font-bold text-center">
-            Contact Us
-          </Text>
-        </Pressable>
-      </Link>
+      <View className="flex-row gap-3 mt-5 justify-center">
+        <Link href="/contact" asChild className="flex-1">
+          <Pressable className="px-3 py-2 mt-5  rounded-md bg-[#6f4e37] items-center justify-center">
+            <Text className="text-white text-[1.5rem] font-bold text-center">
+              Contact Us
+            </Text>
+          </Pressable>
+        </Link>
+        <Link href="/menu" asChild className="flex-1">
+          <Pressable className="px-3 py-2 mt-5  rounded-md bg-[#975f38] items-center justify-center">
+            <Text className="text-white text-[1.5rem] font-bold text-center">
+              View Menu
+            </Text>
+          </Pressable>
+        </Link>
+      </View>
 
       <Text className="text-[1.5rem]">
         Lorem, ipsum dolor sit amet consectetur adipisicing elit. Consectetur
