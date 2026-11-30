@@ -1,10 +1,31 @@
+// {
+//   "extends": "expo/tsconfig.base",
+//   "compilerOptions": {
+//     "strict": true,
+//     "paths": {
+//       "@/*": ["./src/*"],
+//       "@/assets/*": ["./assets/*"]
+//     }
+//   },
+//   "include": [
+//     "**/*.ts",
+//     "**/*.tsx",
+//     ".expo/types/**/*.ts",
+//     "expo-env.d.ts",
+//     "nativewind-env.d.ts",
+//     "src/app/explore.tsx.bak",
+//     "src/app/contact.tsx.bak",
+//     "src/app/explore.tsx.bak",
+//     "src/app/index.tsx.bak"
+//   ]
+// }
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@/*": ["./src/*"],
-      "@/assets/*": ["./assets/*"]
+      "@/assets/*": ["./assets/*"],
+      "@/*": ["./src/*"]
     }
   },
   "include": [
@@ -12,10 +33,6 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
-    "nativewind-env.d.ts",
-    "src/app/explore.tsx.bak",
-    "src/app/contact.tsx.bak",
-    "src/app/explore.tsx.bak",
-    "src/app/index.tsx.bak"
+    "nativewind-env.d.ts"
   ]
 }

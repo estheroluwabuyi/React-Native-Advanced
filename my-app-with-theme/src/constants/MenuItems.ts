@@ -57,18 +57,7 @@ export const MENU_ITEMS: MenuItem[] = [
     title: "Iced Latte",
     description: "Chilled milk and espresso poured over ice, cool and creamy.",
   },
-  {
-    id: "cold-brew",
-    title: "Cold Brew",
-    description:
-      "Coffee steeped slowly in cold water for a smooth, low-acid taste.",
-  },
-  {
-    id: "caramel-macchiato",
-    title: "Caramel Macchiato",
-    description:
-      "Vanilla, steamed milk, espresso, and a drizzle of caramel on top.",
-  },
+
   {
     id: "irish-coffee",
     title: "Irish Coffee",
