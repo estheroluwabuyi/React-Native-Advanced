@@ -14,6 +14,13 @@ const MenuScreen = () => {
     />
   );
 
+  // const headerComp = <Text style={{ color: theme.text }}>Top of List</Text>;
+  const footerComp = (
+    <Text style={{ color: theme.text }} className="mt-5 mx-auto">
+      Bottom of Menu
+    </Text>
+  );
+
   return (
     <SafeAreaView className="flex-1" edges={["bottom"]}>
       <FlatList
@@ -25,6 +32,16 @@ const MenuScreen = () => {
           backgroundColor: theme.background,
         }}
         ItemSeparatorComponent={separatorComp}
+        // ListHeaderComponent={headerComp}
+        ListFooterComponent={footerComp}
+        ListEmptyComponent={
+          <Text
+            style={{ color: theme.text }}
+            className="text-[11rem] font-extrabold uppercase"
+          >
+            No Items!
+          </Text>
+        }
         data={MENU_ITEMS}
         keyExtractor={(item) => item.id}
 
