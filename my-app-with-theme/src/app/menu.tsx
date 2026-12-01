@@ -10,7 +10,7 @@ const MenuScreen = () => {
   // const Container = Platform.OS === "web" ? ScrollView : SafeAreaView;
   const separatorComp = (
     <View
-      className={`h-1 rounded-full ${colorScheme === "dark" ? "bg-[#d9b48f]" : "bg-[#975f38]"} w-[50%] max-w-[300px] mx-auto mb-7 justify-center items-center`}
+      className={`h-1 rounded-full ${colorScheme === "dark" ? "bg-[#d9b48f]" : "bg-[#975f38]"} w-[50%] max-w-[300px] mx-auto  justify-center items-center`}
     />
   );
 
@@ -46,17 +46,42 @@ const MenuScreen = () => {
         keyExtractor={(item) => item.id}
 
         renderItem={({ item }) => (
-          <View>
-            <View className="mb-[1rem]">
-              <Text style={{ color: theme.text }} className="text-xl font-bold">
+          // <View
+          //   className={`flex-row w-full max-w-[600px] h-[100px] mb-10 border rounded-2xl overflow-hidden mx-auto ${colorScheme === "dark" ? "border-[#d9b48f]" : "border-[#975f38]"}`}
+          // >
+          //   <View className="mb-[1rem] w-[65%] p-5 ">
+          //     <Text
+          //       style={{ color: theme.text }}
+          //       className="text-[18px] underline font-bold"
+          //     >
+          //       {item.title}
+          //     </Text>
+          //     <Text style={{ color: theme.text }}>{item.description}</Text>
+          //   </View>
+          //   <Image
+          //     source={MENU_IMAGES[item.id]}
+          //     className="w-[40%] h-[100px] "
+          //   />
+          // </View>
+          <View
+            className={`flex-row w-full max-w-[600px] h-[100px] mb-10 border rounded-2xl overflow-hidden mx-auto ${
+              colorScheme === "dark" ? "border-[#d9b48f]" : "border-[#975f38]"
+            }`}
+          >
+            <View className="flex-1 min-w-0 p-5">
+              <Text
+                style={{ color: theme.text }}
+                className="text-[18px] underline font-bold"
+              >
                 {item.title}
               </Text>
+
               <Text style={{ color: theme.text }}>{item.description}</Text>
             </View>
+
             <Image
               source={MENU_IMAGES[item.id]}
-              className="w-full h-48 rounded-[8px]"
-              resizeMode="cover"
+              className="w-[40%] h-full shrink-0"
             />
           </View>
         )}
