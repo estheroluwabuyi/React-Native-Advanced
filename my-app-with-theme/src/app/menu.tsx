@@ -10,7 +10,7 @@ const MenuScreen = () => {
   // const Container = Platform.OS === "web" ? ScrollView : SafeAreaView;
   const separatorComp = (
     <View
-      className={`h-1 rounded-full ${colorScheme === "dark" ? "bg-[#d9b48f]" : "bg-[#975f38]"} w-[50%] max-w-[300px] mx-auto  justify-center items-center`}
+      className={`h-1 m-5 rounded-full ${colorScheme === "dark" ? "bg-[#d9b48f]" : "bg-[#975f38]"} w-[50%] max-w-[300px] mx-auto justify-center items-center`}
     />
   );
 
@@ -46,25 +46,8 @@ const MenuScreen = () => {
         keyExtractor={(item) => item.id}
 
         renderItem={({ item }) => (
-          // <View
-          //   className={`flex-row w-full max-w-[600px] h-[100px] mb-10 border rounded-2xl overflow-hidden mx-auto ${colorScheme === "dark" ? "border-[#d9b48f]" : "border-[#975f38]"}`}
-          // >
-          //   <View className="mb-[1rem] w-[65%] p-5 ">
-          //     <Text
-          //       style={{ color: theme.text }}
-          //       className="text-[18px] underline font-bold"
-          //     >
-          //       {item.title}
-          //     </Text>
-          //     <Text style={{ color: theme.text }}>{item.description}</Text>
-          //   </View>
-          //   <Image
-          //     source={MENU_IMAGES[item.id]}
-          //     className="w-[40%] h-[100px] "
-          //   />
-          // </View>
           <View
-            className={`flex-row w-full max-w-[600px] h-[100px] mb-10 border rounded-2xl overflow-hidden mx-auto ${
+            className={`flex-row w-full max-w-[600px] h-[100px]  border rounded-2xl overflow-hidden mx-auto ${
               colorScheme === "dark" ? "border-[#d9b48f]" : "border-[#975f38]"
             }`}
           >
@@ -81,7 +64,7 @@ const MenuScreen = () => {
 
             <Image
               source={MENU_IMAGES[item.id]}
-              className="w-[40%] h-full shrink-0"
+              className="w-[35%] h-full shrink-0"
             />
           </View>
         )}

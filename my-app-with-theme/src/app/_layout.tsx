@@ -14,12 +14,16 @@ const RootLayout = () => {
         headerStyle: { backgroundColor: theme.headerBackground },
         headerTitleStyle: { color: theme.text },
         headerTintColor: theme.text,
+        headerShadowVisible: false,
       }}
     >
-      <Stack.Screen name="index" options={{ headerTitle: "Home page" }} />
+      <Stack.Screen
+        name="index"
+        options={{ headerTitle: "Home page", headerShown: false }}
+      />
       <Stack.Screen name="explore" options={{ title: "Explore Our Menu" }} />
       <Stack.Screen name="contact" options={{ title: "Contact Us Today" }} />
-      <Stack.Screen name="menu" options={{ title: "Coffe Shop Menu" }} />
+      <Stack.Screen name="menu" options={{ title: "The Coffee Shop Menu" }} />
       {/* <Stack.Screen name="(tabs)" /> */}
     </Stack>
     // <Stack screenOptions={{ headerShown: false }}>
