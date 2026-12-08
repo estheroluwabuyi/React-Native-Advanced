@@ -25,6 +25,7 @@ const MenuScreen = () => {
     <SafeAreaView className="flex-1" edges={["bottom"]}>
       <FlatList
         showsHorizontalScrollIndicator={false}
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={{
           paddingTop: 10,
           paddingBottom: 20,
