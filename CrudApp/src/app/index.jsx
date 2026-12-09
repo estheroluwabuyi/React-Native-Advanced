@@ -7,9 +7,10 @@ import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 
 export default function Home() {
+  // to sort the todos in descending order based on their id
+  // const [data, setData] = useState(TODO_ITEMS.sort((a, b) => b.id - a.id));
   const [data, setData] = useState(TODO_ITEMS);
   const [input, setInput] = useState("");
-  const [checked, setChecked] = useState(false);
 
   const handleAddTodo = () => {
     const trimmedInput = input.trim();
