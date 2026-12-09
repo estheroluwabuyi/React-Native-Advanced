@@ -1,4 +1,4 @@
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TODO_ITEMS } from "../../data/todos";
 import HeaderItem from "./components/HeaderItem";
@@ -16,6 +16,15 @@ export default function Home() {
 
     const newTodo = { id: Date.now(), title: trimmedInput, completed: false };
     setData((prev) => [newTodo, ...prev]);
+    setInput("");
+  };
+
+  const handleDeleteTodo = (id) => {
+    const confirm = window.confirm(
+      "Are you sure you want to delete this todo?",
+    );
+
+    if (confirm) setData((task) => task.filter((t) => t.id !== id));
   };
 
   const emptyList = (
@@ -53,7 +62,6 @@ export default function Home() {
         }}
         ItemSeparatorComponent={seperator}
         ListEmptyComponent={emptyList}
-        // ListHeaderComponent={HeaderItem}
         ListFooterComponent={seperator}
         data={data}
         keyExtractor={(item) => String(item.id)}
@@ -62,7 +70,7 @@ export default function Home() {
             style={{ flexDirection: "row", justifyContent: "space-between" }}
           >
             <Text style={styles.text}>{item.title}</Text>
-            <View
+            <Pressable
               style={{
                 width: 36,
                 height: 36,
@@ -73,9 +81,10 @@ export default function Home() {
                 borderWidth: 2,
                 borderColor: "#666666",
               }}
+              onPress={() => handleDeleteTodo(item.id)}
             >
               <Ionicons name="trash" size={20} color="#181A20" />
-            </View>
+            </Pressable>
           </View>
         )}
       />

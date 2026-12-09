@@ -33,7 +33,6 @@ const HeaderItem = ({ input, setInput, addTodo }) => {
           alignItems: "center",
         }}
         onPress={addTodo}
-        // onPress={() => console.log(input)}
       >
         <Text style={{ color: "#f7f9fc", fontSize: 18, fontWeight: 500 }}>
           Add
