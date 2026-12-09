@@ -5,7 +5,7 @@ const HeaderItem = ({ input, setInput, addTodo }) => {
     <View
       style={{
         flexDirection: "row",
-        gap: 8,
+        gap: 16,
       }}
     >
       <TextInput
@@ -20,7 +20,6 @@ const HeaderItem = ({ input, setInput, addTodo }) => {
           outline: "none",
         }}
         value={input}
-        // onChangeText={(text) => setInput(text)}
         onChangeText={setInput}
       />
 

@@ -1,3 +1,4 @@
+import Checkbox from "expo-checkbox";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TODO_ITEMS } from "../../data/todos";
@@ -8,6 +9,7 @@ import { useState } from "react";
 export default function Home() {
   const [data, setData] = useState(TODO_ITEMS);
   const [input, setInput] = useState("");
+  const [checked, setChecked] = useState(false);
 
   const handleAddTodo = () => {
     const trimmedInput = input.trim();
@@ -25,6 +27,14 @@ export default function Home() {
     );
 
     if (confirm) setData((task) => task.filter((t) => t.id !== id));
+  };
+
+  const handleToggleTodo = (id) => {
+    setData((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
+    );
   };
 
   const emptyList = (
@@ -69,7 +79,31 @@ export default function Home() {
           <View
             style={{ flexDirection: "row", justifyContent: "space-between" }}
           >
-            <Text style={styles.text}>{item.title}</Text>
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 20 }}
+            >
+              <Checkbox
+                value={item.completed}
+                onValueChange={() => handleToggleTodo(item.id)}
+                color="#6C8EF5"
+              />
+
+              <View style={{ position: "relative", justifyContent: "center" }}>
+                <Text style={styles.text}>{item.title}</Text>
+
+                {item.completed && (
+                  <View
+                    style={{
+                      position: "absolute",
+                      height: 2,
+                      backgroundColor: "#F87171",
+                      width: "100%",
+                    }}
+                  />
+                )}
+              </View>
+            </View>
+
             <Pressable
               style={{
                 width: 36,
