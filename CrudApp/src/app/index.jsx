@@ -1,51 +1,84 @@
-import { ScrollView, StyleSheet, Text } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { TODO_ITEMS } from "../../data/todos";
+import HeaderItem from "./components/HeaderItem";
+import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react";
 
-export default function Index() {
+export default function Home() {
+  const [data, setData] = useState(TODO_ITEMS);
+  const [input, setInput] = useState("");
+
+  const handleAddTodo = () => {
+    const trimmedInput = input.trim();
+
+    if (!trimmedInput) return;
+
+    const newTodo = { id: Date.now(), title: trimmedInput, completed: false };
+    setData((prev) => [newTodo, ...prev]);
+  };
+
+  const emptyList = (
+    <Text className="text-[11rem] font-extrabold uppercase">No Items!</Text>
+  );
+  const seperator = (
+    <View
+      style={{
+        width: "100%",
+        height: 1,
+        marginVertical: 10,
+        backgroundColor: "#f7f9fc",
+      }}
+    />
+  );
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView
-        style={styles.scrollArea}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16 }}
+      <View
+        style={{
+          paddingHorizontal: 20,
+          paddingTop: 20,
+          backgroundColor: "#181A20",
+        }}
       >
-        <Text style={styles.text}>
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Suscipit
-          reiciendis numquam recusandae doloribus nobis fugit rerum pariatur
-          eius porro, sit voluptatem aperiam, cupiditate praesentium qui
-          inventore officia at perspiciatis! Qui labore molestias cumque
-          laudantium doloribus natus eius similique nemo? Dolorem dicta ipsum
-          nobis, illo voluptatem perferendis dolorum obcaecati in eius dolor
-          consectetur eum temporibus nulla non molestias, alias expedita modi
-          odit. Repudiandae ea ullam facere vel assumenda? Optio quidem et iste
-          dignissimos veniam dolore dolorum provident tenetur amet voluptatibus
-          hic totam aliquid unde harum distinctio id, error nesciunt voluptatem
-          non, doloribus est praesentium laborum incidunt suscipit. Maxime
-          voluptates nam cupiditate assumenda impedit accusantium, natus
-          veritatis odit sequi similique laboriosam ipsum. Dolorem cupiditate
-          eum, blanditiis explicabo veniam ullam doloribus dolore fugiat unde
-          earum consequuntur, nemo maiores maxime! Incidunt cupiditate a
-          perferendis corrupti in ipsa sit officiis, cumque unde itaque. Natus
-          est, voluptas quis reprehenderit, explicabo adipisci, cupiditate
-          similique incidunt possimus totam dolorum excepturi. Qui labore fugit
-          at dolorum quidem aspernatur iusto vero rem, repellat atque, eius
-          eaque. Aspernatur vitae, suscipit voluptates dolorem dignissimos harum
-          hic sed culpa quasi, quae veniam dolore repellendus magnam minus autem
-          animi ducimus, itaque aperiam accusantium. Ut deleniti cupiditate
-          placeat odit aspernatur, est non atque, dignissimos excepturi delectus
-          dolores omnis rerum veniam. Pariatur nostrum debitis architecto
-          eligendi, vero voluptas totam officiis nisi fugiat quam minus aperiam
-          quasi dolore porro suscipit, iure sequi, ea magnam consequatur.
-          Obcaecati culpa minus numquam officiis velit ullam in distinctio.
-          Possimus inventore in ipsum molestias non, veritatis nulla sunt
-          laboriosam nisi perspiciatis harum quaerat. Consequuntur architecto
-          nobis odio incidunt impedit vel facere laudantium illo possimus
-          suscipit error est tenetur ab, sunt quisquam cumque molestiae soluta
-          hic corrupti voluptatum dolor ex mollitia. Unde quas sit nostrum,
-          libero, iure quasi rem id aliquid ipsum ex totam voluptas doloremque
-          ratione harum deleniti quaerat similique magnam modi?
-        </Text>
-      </ScrollView>
+        <HeaderItem addTodo={handleAddTodo} input={input} setInput={setInput} />
+      </View>
+
+      <FlatList
+        style={styles.flatList}
+        showsHorizontalScrollIndicator={false}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingTop: 20,
+          paddingHorizontal: 32,
+        }}
+        ItemSeparatorComponent={seperator}
+        ListEmptyComponent={emptyList}
+        // ListHeaderComponent={HeaderItem}
+        ListFooterComponent={seperator}
+        data={data}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={({ item }) => (
+          <View
+            style={{ flexDirection: "row", justifyContent: "space-between" }}
+          >
+            <Text style={styles.text}>{item.title}</Text>
+            <View
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 18,
+                backgroundColor: "#F87171",
+                justifyContent: "center",
+                alignItems: "center",
+                borderWidth: 2,
+                borderColor: "#666666",
+              }}
+            >
+              <Ionicons name="trash" size={20} color="#181A20" />
+            </View>
+          </View>
+        )}
+      />
     </SafeAreaView>
   );
 }
@@ -53,15 +86,13 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#FFFDD0",
-    // paddingHorizontal: 20,
+    backgroundColor: "#4A5568",
   },
-  scrollArea: {
-    backgroundColor: "#F2F2F2",
-    borderRadius: 20,
-    // padding: 16,
+  flatList: {
+    backgroundColor: "#181A20",
   },
   text: {
     fontSize: 20,
+    color: "#f7f9fc",
   },
 });
