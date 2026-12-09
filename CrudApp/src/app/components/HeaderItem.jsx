@@ -21,6 +21,9 @@ const HeaderItem = ({ input, setInput, addTodo }) => {
         }}
         value={input}
         onChangeText={setInput}
+        //to add a todo when the user presses the "Enter" key on the keyboard
+        onSubmitEditing={addTodo}
+        returnKeyType="done"
       />
 
       <Pressable
