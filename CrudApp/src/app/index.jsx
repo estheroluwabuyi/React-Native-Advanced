@@ -1,5 +1,13 @@
 import Checkbox from "expo-checkbox";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Alert,
+  FlatList,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TODO_ITEMS } from "../../data/todos";
 import HeaderItem from "./components/HeaderItem";
@@ -23,11 +31,30 @@ export default function Home() {
   };
 
   const handleDeleteTodo = (id) => {
-    const confirm = window.confirm(
-      "Are you sure you want to delete this todo?",
-    );
+    const deleteTodo = () => {
+      setData((prev) => prev.filter((todo) => todo.id !== id));
+    };
 
-    if (confirm) setData((task) => task.filter((t) => t.id !== id));
+    if (Platform.OS === "web") {
+      if (window.confirm("Are you sure you want to delete this todo?")) {
+        deleteTodo();
+      }
+    } else {
+      Alert.alert("Delete Todo", "Are you sure you want to delete this todo?", [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: () => {
+            deleteTodo();
+          },
+        },
+      ]);
+    }
   };
 
   const handleToggleTodo = (id) => {
