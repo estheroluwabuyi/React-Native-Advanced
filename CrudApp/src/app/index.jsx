@@ -1,4 +1,4 @@
-import Checkbox from "expo-checkbox";
+import { useContext, useState } from "react";
 import {
   Alert,
   FlatList,
@@ -9,16 +9,29 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Checkbox from "expo-checkbox";
+import { Ionicons } from "@expo/vector-icons";
+import { Inter_500Medium, useFonts } from "@expo-google-fonts/inter";
+import { Lobster_400Regular } from "@expo-google-fonts/lobster";
+
 import { TODO_ITEMS } from "../../data/todos";
 import HeaderItem from "./components/HeaderItem";
-import { Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
+import { ThemeContext } from "../../context/ThemeContext";
 
 export default function Home() {
-  // to sort the todos in descending order based on their id
-  // const [data, setData] = useState(TODO_ITEMS.sort((a, b) => b.id - a.id));
   const [data, setData] = useState(TODO_ITEMS);
   const [input, setInput] = useState("");
+
+  const { theme } = useContext(ThemeContext);
+
+  const [loaded, error] = useFonts({
+    Inter: Inter_500Medium,
+    Lobster: Lobster_400Regular,
+  });
+
+  if (!loaded && !error) {
+    return null;
+  }
 
   const handleAddTodo = () => {
     const trimmedInput = input.trim();
@@ -74,7 +87,7 @@ export default function Home() {
         width: "100%",
         height: 1,
         marginVertical: 10,
-        backgroundColor: "#f7f9fc",
+        backgroundColor: theme.text,
       }}
     />
   );
@@ -84,14 +97,19 @@ export default function Home() {
         style={{
           paddingHorizontal: 20,
           paddingTop: 20,
-          backgroundColor: "#181A20",
+          backgroundColor: theme.background,
         }}
       >
-        <HeaderItem addTodo={handleAddTodo} input={input} setInput={setInput} />
+        <HeaderItem
+          addTodo={handleAddTodo}
+          Lobster={"Lobster"}
+          input={input}
+          setInput={setInput}
+        />
       </View>
 
       <FlatList
-        style={styles.flatList}
+        style={[styles.flatList, { backgroundColor: theme.background }]}
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
@@ -108,7 +126,12 @@ export default function Home() {
             style={{ flexDirection: "row", justifyContent: "space-between" }}
           >
             <View
-              style={{ flexDirection: "row", alignItems: "center", gap: 20 }}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+
+                gap: 20,
+              }}
             >
               <Checkbox
                 value={item.completed}
@@ -117,9 +140,17 @@ export default function Home() {
               />
 
               <View style={{ position: "relative", justifyContent: "center" }}>
-                <Text style={styles.text}>{item.title}</Text>
+                <Text
+                  style={[
+                    styles.text,
+                    { color: theme.text },
+                    item.completed && { textDecorationLine: "line-through" },
+                  ]}
+                >
+                  {item.title}
+                </Text>
 
-                {item.completed && (
+                {/* {item.completed && (
                   <View
                     style={{
                       position: "absolute",
@@ -128,7 +159,7 @@ export default function Home() {
                       width: "100%",
                     }}
                   />
-                )}
+                )} */}
               </View>
             </View>
 
@@ -137,7 +168,7 @@ export default function Home() {
                 width: 36,
                 height: 36,
                 borderRadius: 18,
-                backgroundColor: "#F87171",
+                backgroundColor: theme.delete,
                 justifyContent: "center",
                 alignItems: "center",
                 borderWidth: 2,
@@ -145,7 +176,7 @@ export default function Home() {
               }}
               onPress={() => handleDeleteTodo(item.id)}
             >
-              <Ionicons name="trash" size={20} color="#181A20" />
+              <Ionicons name="trash" size={20} color={theme.background} />
             </Pressable>
           </View>
         )}
@@ -160,10 +191,14 @@ const styles = StyleSheet.create({
     backgroundColor: "#4A5568",
   },
   flatList: {
-    backgroundColor: "#181A20",
+    // backgroundColor: "#181A20",
+    // backgroundColor: theme.background,
   },
   text: {
     fontSize: 20,
-    color: "#f7f9fc",
+    // color: "#f7f9fc",
+    // color: theme.text,
+    fontFamily: "Inter",
+    width: 200,
   },
 });

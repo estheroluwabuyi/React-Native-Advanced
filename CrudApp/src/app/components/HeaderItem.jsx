@@ -1,6 +1,12 @@
-import { View, Text, TextInput, Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
-const HeaderItem = ({ input, setInput, addTodo }) => {
+import { useContext } from "react";
+import { View, Text, TextInput, Pressable } from "react-native";
+import { ThemeContext } from "../../../context/ThemeContext";
+
+const HeaderItem = ({ input, setInput, addTodo, Lobster }) => {
+  const { colorScheme, setColorScheme, theme } = useContext(ThemeContext);
+
   return (
     <View
       style={{
@@ -14,9 +20,9 @@ const HeaderItem = ({ input, setInput, addTodo }) => {
           borderColor: "#666666",
           borderRadius: 10,
           padding: 10,
-          backgroundColor: "#202124",
+          backgroundColor: theme.inputBg,
           flex: 3,
-          color: "#f7f9fc",
+          color: theme.text,
           outline: "none",
         }}
         value={input}
@@ -28,7 +34,7 @@ const HeaderItem = ({ input, setInput, addTodo }) => {
 
       <Pressable
         style={{
-          backgroundColor: "#6C8EF5",
+          backgroundColor: theme.button,
           flex: 1,
           borderRadius: 8,
           justifyContent: "center",
@@ -36,12 +42,45 @@ const HeaderItem = ({ input, setInput, addTodo }) => {
         }}
         onPress={addTodo}
       >
-        <Text style={{ color: "#f7f9fc", fontSize: 18, fontWeight: 500 }}>
+        <Text
+          style={{
+            color: "#f7f9fc",
+            fontSize: 18,
+            fontWeight: 500,
+            fontFamily: Lobster,
+          }}
+        >
           Add
         </Text>
+      </Pressable>
+
+      <Pressable
+        style={{ marginLeft: 10 }}
+        onPress={() =>
+          setColorScheme(colorScheme === "light" ? "dark" : "light")
+        }
+      >
+        {colorScheme === "dark" ? (
+          <Ionicons
+            name="moon"
+            size={25}
+            color={theme.text}
+            selectable={undefined}
+            style={{ width: 25 }}
+          />
+        ) : (
+          <Ionicons
+            name="sunny"
+            size={25}
+            color={theme.text}
+            selectable={undefined}
+            style={{ width: 25 }}
+          />
+        )}
       </Pressable>
     </View>
   );
 };
 
 export default HeaderItem;
+//  <Ionicons name="trash" size={20} color="#181A20" />
