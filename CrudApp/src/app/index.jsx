@@ -190,14 +190,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#4A5568",
   },
-  flatList: {
-    // backgroundColor: "#181A20",
-    // backgroundColor: theme.background,
-  },
+
   text: {
     fontSize: 20,
-    // color: "#f7f9fc",
-    // color: theme.text,
     fontFamily: "Inter",
     width: 200,
   },
