@@ -13,6 +13,7 @@ import Checkbox from "expo-checkbox";
 import { Ionicons } from "@expo/vector-icons";
 import { Inter_500Medium, useFonts } from "@expo-google-fonts/inter";
 import { Lobster_400Regular } from "@expo-google-fonts/lobster";
+import Animated, { LinearTransition } from "react-native-reanimated";
 
 import { TODO_ITEMS } from "../../data/todos";
 import HeaderItem from "./components/HeaderItem";
@@ -28,6 +29,8 @@ export default function Home() {
     Inter: Inter_500Medium,
     Lobster: Lobster_400Regular,
   });
+
+  // co;
 
   if (!loaded && !error) {
     return null;
@@ -108,7 +111,9 @@ export default function Home() {
         />
       </View>
 
-      <FlatList
+      <Animated.FlatList
+        itemLayoutAnimation={LinearTransition}
+        keyboardDismissMode="on-drag"
         style={[styles.flatList, { backgroundColor: theme.background }]}
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
