@@ -1,16 +1,16 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   Alert,
   FlatList,
   Platform,
-  Pressable,
   StyleSheet,
   Text,
   View,
 } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { StatusBar } from "expo-status-bar";
+
 import { SafeAreaView } from "react-native-safe-area-context";
-import Checkbox from "expo-checkbox";
-import { Ionicons } from "@expo/vector-icons";
 import { Inter_500Medium, useFonts } from "@expo-google-fonts/inter";
 import { Lobster_400Regular } from "@expo-google-fonts/lobster";
 import Animated, { LinearTransition } from "react-native-reanimated";
@@ -18,19 +18,50 @@ import Animated, { LinearTransition } from "react-native-reanimated";
 import { TODO_ITEMS } from "../../data/todos";
 import HeaderItem from "./components/HeaderItem";
 import { ThemeContext } from "../../context/ThemeContext";
+import RenderItem from "./components/RenderItem";
 
 export default function Home() {
-  const [data, setData] = useState(TODO_ITEMS);
+  const [todos, setTodos] = useState([]);
   const [input, setInput] = useState("");
 
-  const { theme } = useContext(ThemeContext);
+  const { theme, colorScheme } = useContext(ThemeContext);
 
   const [loaded, error] = useFonts({
     Inter: Inter_500Medium,
     Lobster: Lobster_400Regular,
   });
 
-  // co;
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const jsonValue = await AsyncStorage.getItem("TodoApp");
+        const storageTodos = jsonValue !== null ? JSON.parse(jsonValue) : null;
+
+        if (storageTodos && storageTodos.length) {
+          setTodos(storageTodos);
+        } else {
+          setTodos(TODO_ITEMS.sort((a, b) => b.id - a.id));
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
+    fetchData();
+  }, [TODO_ITEMS]);
+
+  useEffect(() => {
+    const storeData = async () => {
+      try {
+        const jsonValue = JSON.stringify(todos);
+        await AsyncStorage.setItem("TodoApp", jsonValue);
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
+    storeData();
+  }, [todos]);
 
   if (!loaded && !error) {
     return null;
@@ -42,13 +73,13 @@ export default function Home() {
     if (!trimmedInput) return;
 
     const newTodo = { id: Date.now(), title: trimmedInput, completed: false };
-    setData((prev) => [newTodo, ...prev]);
+    setTodos((prev) => [newTodo, ...prev]);
     setInput("");
   };
 
   const handleDeleteTodo = (id) => {
     const deleteTodo = () => {
-      setData((prev) => prev.filter((todo) => todo.id !== id));
+      setTodos((prev) => prev.filter((todo) => todo.id !== id));
     };
 
     if (Platform.OS === "web") {
@@ -74,7 +105,7 @@ export default function Home() {
   };
 
   const handleToggleTodo = (id) => {
-    setData((prev) =>
+    setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo,
       ),
@@ -95,21 +126,15 @@ export default function Home() {
     />
   );
   return (
-    <SafeAreaView style={styles.container}>
-      <View
-        style={{
-          paddingHorizontal: 20,
-          paddingTop: 20,
-          backgroundColor: theme.background,
-        }}
-      >
-        <HeaderItem
-          addTodo={handleAddTodo}
-          Lobster={"Lobster"}
-          input={input}
-          setInput={setInput}
-        />
-      </View>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: theme.background }]}
+    >
+      <HeaderItem
+        addTodo={handleAddTodo}
+        Lobster={"Lobster"}
+        input={input}
+        setInput={setInput}
+      />
 
       <Animated.FlatList
         itemLayoutAnimation={LinearTransition}
@@ -124,68 +149,19 @@ export default function Home() {
         ItemSeparatorComponent={seperator}
         ListEmptyComponent={emptyList}
         ListFooterComponent={seperator}
-        data={data}
+        data={todos}
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => (
-          <View
-            style={{ flexDirection: "row", justifyContent: "space-between" }}
-          >
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-
-                gap: 20,
-              }}
-            >
-              <Checkbox
-                value={item.completed}
-                onValueChange={() => handleToggleTodo(item.id)}
-                color="#6C8EF5"
-              />
-
-              <View style={{ position: "relative", justifyContent: "center" }}>
-                <Text
-                  style={[
-                    styles.text,
-                    { color: theme.text },
-                    item.completed && { textDecorationLine: "line-through" },
-                  ]}
-                >
-                  {item.title}
-                </Text>
-
-                {/* {item.completed && (
-                  <View
-                    style={{
-                      position: "absolute",
-                      height: 2,
-                      backgroundColor: "#F87171",
-                      width: "100%",
-                    }}
-                  />
-                )} */}
-              </View>
-            </View>
-
-            <Pressable
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: 18,
-                backgroundColor: theme.delete,
-                justifyContent: "center",
-                alignItems: "center",
-                borderWidth: 2,
-                borderColor: "#666666",
-              }}
-              onPress={() => handleDeleteTodo(item.id)}
-            >
-              <Ionicons name="trash" size={20} color={theme.background} />
-            </Pressable>
-          </View>
+          <RenderItem
+            item={item}
+            onToggle={handleToggleTodo}
+            onDelete={handleDeleteTodo}
+          />
         )}
       />
+
+      {/* Styling the status bar */}
+      <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
     </SafeAreaView>
   );
 }
@@ -193,7 +169,7 @@ export default function Home() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#4A5568",
+    // backgroundColor: "#4A5568",
   },
 
   text: {
