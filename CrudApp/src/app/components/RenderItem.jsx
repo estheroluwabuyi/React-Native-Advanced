@@ -3,9 +3,15 @@ import Checkbox from "expo-checkbox";
 import { Ionicons } from "@expo/vector-icons";
 import { View, Text, StyleSheet, Pressable } from "react-native";
 import { ThemeContext } from "../../../context/ThemeContext";
+import { useRouter } from "expo-router";
 
 const RenderItem = ({ item, onDelete, onToggle }) => {
   const { theme } = useContext(ThemeContext);
+  const router = useRouter();
+
+  const handlePress = (id) => {
+    router.push(`/todos/${id}`);
+  };
 
   return (
     <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
@@ -24,15 +30,20 @@ const RenderItem = ({ item, onDelete, onToggle }) => {
         />
 
         <View style={{ position: "relative", justifyContent: "center" }}>
-          <Text
-            style={[
-              styles.text,
-              { color: theme.text },
-              item.completed && { textDecorationLine: "line-through" },
-            ]}
+          <Pressable
+            onPress={() => handlePress(item.id)}
+            //   onLongPress={() => handlePress(item.id)}
           >
-            {item.title}
-          </Text>
+            <Text
+              style={[
+                styles.text,
+                { color: theme.text },
+                item.completed && { textDecorationLine: "line-through" },
+              ]}
+            >
+              {item.title}
+            </Text>
+          </Pressable>
         </View>
       </View>
 
